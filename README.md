@@ -71,7 +71,7 @@ nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
 
 The service starts at boot and listens on `127.0.0.1:1080` by default. The secret file must exist before the service starts. The Telegram proxy link is printed to the journal; view it with:
 
-```shell
+```
 $ journalctl -u tglock -b
 ```
 
@@ -102,7 +102,7 @@ services.tglock = {
 To reuse an existing secret, copy it into the default location and give
 ownership to the service user:
 
-```shell
+```
 # install -o tglock -g tglock -m 600 \
   /path/to/existing/secret \
   /var/lib/tglock/secret
@@ -110,7 +110,7 @@ ownership to the service user:
 
 Then restart the service so it reads the new secret:
 
-```shell
+```
 # systemctl restart tglock
 ```
 
